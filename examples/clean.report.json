@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "feature_files": 1,
+    "checked_imports": 1,
+    "violations": 0
+  },
+  "details": {
+    "violations": []
+  }
+}

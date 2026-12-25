@@ -1,0 +1,14 @@
+{
+  "pyproject": "without.toml",
+  "features": [
+    {
+      "extra": "html",
+      "files": [
+        "demo.py"
+      ]
+    }
+  ],
+  "import_map": {
+    "jinja2": "Jinja2"
+  }
+}
