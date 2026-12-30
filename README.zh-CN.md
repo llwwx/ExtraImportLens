@@ -12,6 +12,32 @@
 
 </div>
 
+## 一分钟上手 · 完整安装会掩盖单个可选项的问题
+
+[report.py](examples/report.py) 导入 Jinja2 和 tabulate。在 `"extras":["tables","html"]` 下通过，但只安装 `html` 的用户会缺少 tabulate。可把同一文件放入两套安装组合分别检查。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python extraimportlens.py examples/combined_extras.json --json
+```
+
+[完整输入](examples/combined_extras.json) · [完整报告](examples/combined_extras.report.json) · 退出码 `1` · `details.violations`
+
+```json
+[
+  {
+    "file": "report.py",
+    "line": 4,
+    "module": "tabulate",
+    "extra": "html",
+    "reason": "undeclared_dependency"
+  }
+]
+```
+
+每项功能在 `extra`（单个名称或表示基础安装的 null）与 `extras`（非空列表）之间二选一。名称须与[可选依赖声明](examples/profiles.toml) 一致，列表顺序无关。每次只计基础依赖和当前选中的可选项。工具解析源码与声明，不安装依赖，也不求值环境标记。
+
 ## 为什么用 ExtraImportLens
 
 - 可选功能引用了未声明的包。

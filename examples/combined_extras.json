@@ -1,0 +1,24 @@
+{
+  "pyproject": "profiles.toml",
+  "features": [
+    {
+      "extras": [
+        "tables",
+        "html"
+      ],
+      "files": [
+        "report.py"
+      ]
+    },
+    {
+      "extra": "html",
+      "files": [
+        "report.py"
+      ]
+    }
+  ],
+  "import_map": {
+    "jinja2": "Jinja2",
+    "tabulate": "tabulate"
+  }
+}

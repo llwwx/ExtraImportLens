@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "feature_files": 2,
+    "checked_imports": 4,
+    "violations": 1
+  },
+  "details": {
+    "violations": [
+      {
+        "file": "report.py",
+        "line": 4,
+        "module": "tabulate",
+        "extra": "html",
+        "reason": "undeclared_dependency"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Catch undeclared optional imports in installable package extras."""
 
 from __future__ import annotations
 
@@ -51,6 +51,23 @@ PROJECT = "ExtraImportLens"
 TAGLINE = "Catch undeclared optional imports in installable package extras."
 
 
+def _feature(feature, available):
+    """Resolve each install profile independently so dependencies never spill across features."""
+    if ("extra" in feature) == ("extras" in feature):
+        raise ValueError("specify exactly one of extra and extras")
+    if "extras" in feature:
+        selected = feature["extras"]
+        if not isinstance(selected, list) or not selected:
+            raise ValueError("extras must be a nonempty list")
+    else:
+        selected = [] if feature["extra"] is None else [feature["extra"]]
+    if any(not isinstance(e, str) or e not in available for e in selected) or len(
+        set(selected)
+    ) != len(selected):
+        raise ValueError("invalid feature extras")
+    return tuple(sorted(selected))
+
+
 def analyze(data, base_dir):
     import ast
     import re
@@ -85,8 +102,12 @@ def analyze(data, base_dir):
         return out
 
     project = tomllib.loads(read(data["pyproject"]))["project"]
+    if not isinstance(project, dict) or not isinstance(project.get("dynamic", []), list):
+        raise ValueError("invalid project metadata")
     mandatory = deps(project.get("dependencies", []))
     extras = project.get("optional-dependencies", {})
+    if not isinstance(extras, dict):
+        raise ValueError("invalid optional dependencies")
     if "dependencies" in project.get("dynamic", []) or "optional-dependencies" in project.get(
         "dynamic", []
     ):
@@ -107,19 +128,22 @@ def analyze(data, base_dir):
     checked = 0
     seen = set()
     for r in rows(data, "features"):
-        e = r["extra"]
+        profile = _feature(r, extras)
         files = r["files"]
         if (
-            (e is not None and (not isinstance(e, str) or e not in extras))
-            or not isinstance(files, list)
+            not isinstance(files, list)
             or not files
+            or any(not isinstance(item, str) for item in files)
         ):
-            raise ValueError("invalid feature")
-        allowed = mandatory | (deps(extras[e]) if e is not None else set())
+            raise ValueError("invalid feature files")
+        allowed = set(mandatory)
+        for name in profile:
+            allowed.update(deps(extras[name]))
+        label = {"extras": list(profile)} if "extras" in r else {"extra": r["extra"]}
         for p in files:
-            if (e, p) in seen:
+            if (profile, p) in seen:
                 raise ValueError("duplicate file/feature")
-            seen.add((e, p))
+            seen.add((profile, p))
             tree = ast.parse(read(p))
             for node in ast.walk(tree):
                 mods = []
@@ -137,7 +161,7 @@ def analyze(data, base_dir):
                                 "file": p,
                                 "line": node.lineno,
                                 "module": m,
-                                "extra": e,
+                                **label,
                                 "reason": "unmapped_import",
                             }
                         )
@@ -147,13 +171,15 @@ def analyze(data, base_dir):
                                 "file": p,
                                 "line": node.lineno,
                                 "module": m,
-                                "extra": e,
+                                **label,
                                 "reason": "undeclared_dependency",
                             }
                         )
     if not seen:
         raise ValueError("need source files")
-    issues.sort(key=lambda x: (x["file"], x["line"], x["module"], str(x["extra"])))
+    issues.sort(
+        key=lambda x: (x["file"], x["line"], x["module"], str(x.get("extra", x.get("extras"))))
+    )
     return report(
         not issues,
         {"feature_files": len(seen), "checked_imports": checked, "violations": len(issues)},
@@ -177,7 +203,15 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError, SyntaxError) as exc:
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        OverflowError,
+        OSError,
+        SyntaxError,
+        RecursionError,
+    ) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

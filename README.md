@@ -12,6 +12,32 @@
 
 </div>
 
+## One minute · A full install can hide a broken extra
+
+[report.py](examples/report.py) imports Jinja2 and tabulate. It passes under `"extras":["tables","html"]`, but a user who installs only `html` would lack tabulate. Check the same file under both profiles.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python extraimportlens.py examples/combined_extras.json --json
+```
+
+[Input](examples/combined_extras.json) · [Full report](examples/combined_extras.report.json) · Exit `1` · `details.violations`
+
+```json
+[
+  {
+    "file": "report.py",
+    "line": 4,
+    "module": "tabulate",
+    "extra": "html",
+    "reason": "undeclared_dependency"
+  }
+]
+```
+
+Each feature names either `extra` (one name or null for the base install) or `extras` (nonempty list). Names must match [optional dependencies](examples/profiles.toml) exactly. Profile order is irrelevant. Base dependencies plus only the selected extras are visible. The audit parses source and declared requirements without installing them or evaluating environment markers.
+
 ## Why ExtraImportLens?
 
 - A feature imports an undeclared package.

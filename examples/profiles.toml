@@ -1,0 +1,6 @@
+[project]
+name = "demo"
+
+[project.optional-dependencies]
+html = ["Jinja2>=3.1"]
+tables = ["tabulate>=0.9"]
