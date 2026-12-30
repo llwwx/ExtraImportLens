@@ -66,7 +66,7 @@ extraimportlens examples/flagged.json
 
 ## 工作原理
 
-pyproject 指向项目配置，features 逐组给出 extra 与 files，import_map 从导入根名映射到发行名。静态解析源文件后比对依赖声明。
+解析 Python 语法树，不导入待查文件。把绝对导入的根模块映射到发行包，将规范化后的包名与选定依赖集合比较。未映射的模块和缺少的依赖声明都附带文件名与行号。
 
 ## 集成示例
 
@@ -108,7 +108,7 @@ extraimportlens examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`pyproject` 指向静态声明依赖的 TOML 文件。`features` 每项都需有非空 `files` 列表，以及 `extra` 或 `extras` 二者之一。配置和源码都用输入目录下的相对路径、UTF-8 编码，每个文件最多 2,000,000 字节。用 `import_map` 映射根模块，用 `local_modules` 列出本地模块。标准库名称来自 `sys.stdlib_module_names`。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -144,7 +144,11 @@ extraimportlens [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-动态导入和平台条件仍需实际安装验证。
+条件导入和 `TYPE_CHECKING` 下的导入都会计入。动态依赖声明会被拒绝。检查不推断动态导入或传递依赖。依赖项只解析发行包名，不计算 PEP 508 环境标记。
+
+## 参考资料
+
+[Python 打包指南](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) 说明如何声明可选依赖组。静态检查后仍需在干净环境中逐一测试支持的安装组合。
 
 ## 开发验证
 

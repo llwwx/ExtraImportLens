@@ -66,7 +66,7 @@ extraimportlens examples/flagged.json
 
 ## How it works
 
-Parse selected Python source using AST without importing it; map explicit top-level import roots to distribution names and compare with static pyproject dependencies for a declared feature extra. Report concrete import locations and missing declarations.
+Parse Python syntax trees without importing the files. Map each absolute import root to a distribution and compare its normalized name with the selected dependency set. Report unmapped modules and missing declarations with file names and line numbers.
 
 ## Integration
 
@@ -108,7 +108,7 @@ extraimportlens examples/clean.json --json > report.json
 
 ## Input and output
 
-pyproject relative file; features [{extra,files:[paths]}] (extra null for base); import_map object import root->distribution; local_modules explicit names. Standard library names recognized by sys.stdlib_module_names.
+Set `pyproject` to a TOML file with static dependencies. Each entry in `features` requires a nonempty `files` list and either `extra` or `extras`. Use relative UTF-8 files under the input directory, each at most 2,000,000 bytes. Map roots in `import_map` and list local names in `local_modules`. Standard library names come from `sys.stdlib_module_names`.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -144,11 +144,11 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Static direct imports only, conservative: conditional and type-checking imports included, dynamic imports and transitive dependencies not inferred. PEP 508 markers are not evaluated; requirements parsed for distribution names only.
+Conditional imports and imports under `TYPE_CHECKING` count. Dynamic dependency declarations are rejected. Dynamic imports and transitive dependencies are outside the scan. Only distribution names are read from requirements, so PEP 508 markers are not evaluated.
 
 ## Reference
 
-Optional dependency groups are defined in the [Python packaging guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/). Static analysis complements, not replaces, clean-environment tests.
+The [Python packaging guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) describes optional dependency groups. Test each supported combination in a clean environment after the static check.
 
 ## Development
 
