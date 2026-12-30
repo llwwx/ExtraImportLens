@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ExtraImportLens · AST 静态 imports 与 pyproject 可选依赖声明检查" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="ExtraImportLens · 单装 html 缺少 tabulate，同时选择 html 和 tables 可覆盖两项导入" width="100%">
 
-**AST 静态 imports 与 pyproject 可选依赖声明检查**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**逐个核查 Python 可选依赖组合，发现仅在完整安装时被掩盖的依赖缺失。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/ExtraImportLens/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+开发者可能安装了所有可选组件，而用户只选渲染器。对外说明支持哪些组合前，可按这些组合逐一核对同一模块。
 
 ## 一分钟上手 · 完整安装会掩盖单个可选项的问题
 
@@ -38,13 +38,17 @@ python extraimportlens.py examples/combined_extras.json --json
 
 每项功能在 `extra`（单个名称或表示基础安装的 null）与 `extras`（非空列表）之间二选一。名称须与[可选依赖声明](examples/profiles.toml) 一致，列表顺序无关。每次只计基础依赖和当前选中的可选项。工具解析源码与声明，不安装依赖，也不求值环境标记。
 
+<img src="assets/demo.zh-CN.svg" alt="combined_extras.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 ExtraImportLens
 
 - 可选功能引用了未声明的包。
 - 导入名与发行名不同。
 - 基础安装依赖额外组件。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · violations" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="单装 html 缺少 tabulate，同时选择 html 和 tables 可覆盖两项导入" width="100%">
+
+`html` 声明了 Jinja2，`tables` 声明了 tabulate。只有**第二种组合**没有声明 `report.py` 第 4 行所需的依赖。
 
 ## 快速开始
 
@@ -61,8 +65,6 @@ extraimportlens examples/clean.json --json
 ```bash
 extraimportlens examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="ExtraImportLens 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -151,6 +153,8 @@ extraimportlens [-h] [--version] [--json] input
 [Python 打包指南](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) 说明如何声明可选依赖组。静态检查后仍需在干净环境中逐一测试支持的安装组合。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

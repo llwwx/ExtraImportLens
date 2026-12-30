@@ -1,28 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>ExtraImportLens · Catch undeclared optional imports in installable package extras.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#b9acff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#b9acff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#b9acff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#b9acff" text-anchor="start">PYTHON  PACKAGING</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">ExtraImportLens</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Catch undeclared optional imports in</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">installable package extras.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#b9acff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">violations</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">ExtraImportLens</title>
+<desc id="desc">Check Python imports under each optional dependency profile to catch missing packages hidden by a full install.</desc>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#122136"/>
+<text x="411" y="54" font-size="15" fill="#9cc9ff" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">PYTHON PACKAGING</text>
+<text x="408" y="133" font-size="53" fill="#f7faff" font-weight="700" letter-spacing="-1.4">ExtraImportLens</text>
+<text x="411" y="191" font-size="24" fill="#f7faff" font-weight="500">Which extra supplies the import?</text>
+<rect x="40" y="49" width="153" height="55" rx="9" fill="#9cc9ff"/>
+<text x="116" y="84" font-size="21" fill="#122136" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">html</text>
+<path d="M116 105v62" fill="none" stroke="#9cc9ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="116" cy="139" r="5" fill="#9cc9ff"/>
+<rect x="40" y="167" width="153" height="55" rx="9" fill="none" stroke="#9cc9ff" stroke-width="1.8"/>
+<text x="116" y="201" font-size="20" fill="#f7faff" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">Jinja2</text>
+<rect x="217" y="49" width="153" height="55" rx="9" fill="#ffb959"/>
+<text x="293" y="84" font-size="21" fill="#122136" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">tables</text>
+<path d="M293 105v62" fill="none" stroke="#ffb959" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="293" cy="139" r="5" fill="#ffb959"/>
+<rect x="217" y="167" width="153" height="55" rx="9" fill="none" stroke="#ffb959" stroke-width="1.8"/>
+<text x="293" y="201" font-size="20" fill="#f7faff" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">tabulate</text>
 </svg>

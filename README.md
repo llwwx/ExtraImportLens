@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ExtraImportLens · Catch undeclared optional imports in installable package extras." width="100%">
+<img src="assets/banner.svg" alt="ExtraImportLens · The html-only profile lacks tabulate while html plus tables covers both imports" width="100%">
 
-**Catch undeclared optional imports in installable package extras.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Check Python imports under each optional dependency profile to catch missing packages hidden by a full install.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ExtraImportLens/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A contributor may install every extra while a user installs only the renderer. Audit the same module under the combinations you document before promising support.
 
 ## One minute · A full install can hide a broken extra
 
@@ -38,13 +38,17 @@ python extraimportlens.py examples/combined_extras.json --json
 
 Each feature names either `extra` (one name or null for the base install) or `extras` (nonempty list). Names must match [optional dependencies](examples/profiles.toml) exactly. Profile order is irrelevant. Base dependencies plus only the selected extras are visible. The audit parses source and declared requirements without installing them or evaluating environment markers.
 
+<img src="assets/demo.svg" alt="combined_extras.json · ExtraImportLens terminal output and exit 1" width="100%">
+
 ## Why ExtraImportLens?
 
 - A feature imports an undeclared package.
 - Import and distribution names differ.
 - A base install relies on an optional extra.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · violations" width="100%">
+<img src="assets/concept.svg" alt="The html-only profile lacks tabulate while html plus tables covers both imports" width="100%">
+
+The `html` extra declares Jinja2. The `tables` extra declares tabulate. Only the **second profile** leaves the import on line 4 of `report.py` undeclared.
 
 ## Quick start
 
@@ -61,8 +65,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 extraimportlens examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="ExtraImportLens terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -151,6 +153,8 @@ Conditional imports and imports under `TYPE_CHECKING` count. Dynamic dependency 
 The [Python packaging guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) describes optional dependency groups. Test each supported combination in a clean environment after the static check.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
